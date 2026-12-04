@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sistem Absensi Pagi Sekolah</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div>
+    <h1>Sistem Absensi Pagi</h1>
+    <small>Prototype sekolah · 9 kelas · database simulasi lokal</small>
+  </div>
+  <div id="session" class="hidden">
+    <span id="who"></span>
+    <button class="secondary" onclick="logout()">Keluar</button>
+  </div>
+</header>
+
+<main>
+  <section id="loginView" class="panel login">
+    <h2>Login Sistem</h2>
+    <p class="muted">Masuk sesuai akun kelas atau akun pengelola.</p>
+    <label>Username</label>
+    <input id="username" autocomplete="username" placeholder="Masukkan username">
+    <label>Password</label>
+    <input id="password" type="password" autocomplete="current-password" placeholder="Masukkan password">
+    <button style="width:100%" onclick="login()">Login</button>
+    <div id="loginError" class="error"></div>
+    <hr style="border:0;border-top:1px solid #e2e8f0;margin:18px 0">
+    <p class="muted">
+      <b>Akun demo</b><br>
+      Akun kelas: x1 / kelas123, x2 / kelas123, xtkr / kelas123, xi1 / kelas123, xi2 / kelas123, xitkr / kelas123, xii1 / kelas123, xii2 / kelas123, xiitkr / kelas123<br>
+      Petugas: piket / piket123<br>
+      Kesiswaan: kesiswaan / kes123
+    </p>
+  </section>
+
+  <section id="appView" class="hidden">
+    <div class="panel">
+      <div class="toolbar" style="justify-content:space-between">
+        <div>
+          <h2 id="pageTitle">Dashboard</h2>
+          <div class="muted" id="pageSub"></div>
+        </div>
+        <span class="tag" id="roleTag"></span>
+      </div>
+
+      <div id="stats" class="stats"></div>
+
+      <div id="classInputArea" class="hidden">
+        <h3>Input absensi pagi</h3>
+        <p class="muted">Input dan ringkasan mengikuti tanggal yang dipilih. Centang Terlambat atau Bolos bila perlu, lalu simpan.</p>
+        <div class="toolbar">
+          <label for="attendanceDate">Tanggal:</label>
+          <input type="date" id="attendanceDate">
+          <button onclick="saveAttendance()">Simpan Absensi</button>
+          <button class="secondary" onclick="resetToday()">Kosongkan pilihan</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>No.</th>
+                <th>Nama siswa</th>
+                <th>Status</th>
+                <th>Terlambat</th>
+                <th>Bolos</th>
+              </tr>
+            </thead>
+            <tbody id="studentRows"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="managerArea" class="hidden">
+        <h3>Data absensi seluruh kelas</h3>
+        <div class="toolbar">
+          <label>Kelas:</label>
+          <select id="filterClass" onchange="renderManager()">
+            <option value="all">Semua kelas</option>
+          </select>
+          <label>Bulan:</label>
+          <input type="month" id="filterMonth" onchange="renderManager()">
+          <button class="secondary" onclick="exportCSV()">Ekspor CSV</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Tanggal</th>
+                <th>Kelas</th>
+                <th>Nama</th>
+                <th>Status</th>
+                <th>Catatan</th>
+              </tr>
+            </thead>
+            <tbody id="allRows"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="notice">
+      Prototype ini menyimpan data pada browser yang sedang digunakan (LocalStorage). Data belum tersinkronisasi antarperangkat. Jangan masukkan data pribadi siswa sungguhan.
+    </div>
+  </section>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
